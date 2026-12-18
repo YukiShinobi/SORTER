@@ -35,6 +35,19 @@ footer{text-align:center;color:#7387a6;font-size:12px;margin-top:25px}
 @media(max-width:800px){.controls{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat strong{font-size:22px}}
 @media(max-width:470px){main{width:min(100% - 24px,1180px);padding-top:24px}.panel{padding:16px}.tag{display:none}.controls{grid-template-columns:1fr}.chart{height:280px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:19px}.toolbar button{flex:1}}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
+
+@keyframes panel-rise { from { opacity: .35; translate: 0 8px; } }
+
+.toolbar button:focus-visible, .controls :is(select, input):focus-visible { outline: 2px solid #a0fff1; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  main > .panel, .stat, .desc { animation: panel-rise .35s ease-out backwards; }
+  .stat:nth-child(2) { animation-delay: 55ms; }
+  .stat:nth-child(3), .desc { animation-delay: 110ms; }
+  .toolbar button { transition: scale .2s, background-color .22s; }
+  .toolbar button:not(:disabled):active { scale: .96; }
+  .controls select { transition: border-color .2s, box-shadow .25s; }
+  .controls select:focus { box-shadow: 0 0 18px #a0fff124; }
+}
 </style>
 </head>
 <body>
