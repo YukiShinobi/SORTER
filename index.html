@@ -48,6 +48,15 @@ footer{text-align:center;color:#7387a6;font-size:12px;margin-top:25px}
   .controls select { transition: border-color .2s, box-shadow .25s; }
   .controls select:focus { box-shadow: 0 0 18px #a0fff124; }
 }
+@keyframes sorted-wave {
+  45% { filter:brightness(1.32); scale:1 .965; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .bar { transition:height var(--bar-time,45ms) linear; transform-origin:bottom; }
+  .bar.sorted { animation:sorted-wave .36s calc(var(--index)*5ms) ease-in-out; }
+  .chart-top:has(+ .chart.sorting) .status { color:#78e8dc; }
+  .chart-top .status { transition:color .24s; }
+}
 </style>
 </head>
 <body>

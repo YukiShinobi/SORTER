@@ -19,18 +19,27 @@ function updateStats(){
 }
 function render(indices=[],kind='',complete=false){
  const highlighted=new Set(indices);
- chart.replaceChildren();
- const frag=document.createDocumentFragment();
- for(let i=0;i<values.length;i++){
-   const bar=document.createElement('div');
-   bar.className='bar'+(complete?' sorted':highlighted.has(i)?(kind==='compare'?' active':' write'):'');
-   bar.style.height=values[i]+'%';
-   frag.append(bar);
+ // Keep each bar mounted so its height can interpolate between writes.
+ if(chart.childElementCount!==values.length){
+   const fragment=document.createDocumentFragment();
+   for(let i=0;i<values.length;i++){
+     const bar=document.createElement('div');
+     bar.style.setProperty('--index',i);
+     fragment.append(bar);
+   }
+   chart.replaceChildren(fragment);
  }
- chart.append(frag);
+ for(let i=0;i<values.length;i++){
+   const bar=chart.children[i];
+   const state='bar'+(complete?' sorted':highlighted.has(i)?(kind==='compare'?' active':' write'):'');
+   const height=values[i]+'%';
+   if(bar.className!==state)bar.className=state;
+   if(bar.style.height!==height)bar.style.height=height;
+ }
  chart.setAttribute('aria-label',values.length+' numbers visualized as bars. '+(complete?'Sorting completed.':$('status').textContent));
 }
 function setControls(){
+ chart.classList.toggle('sorting',running && !paused);
  start.disabled=running;generate.disabled=running;algo.disabled=running;distribution.disabled=running;size.disabled=running;
  pause.disabled=!running;stop.disabled=!running;
  pause.textContent=paused?'▶ Resume':'⏸ Pause';
@@ -81,7 +90,13 @@ async function run(){
  }
 }
 size.addEventListener('input',()=>{$('sizeOut').textContent=size.value;reset();});
-speed.addEventListener('input',()=>{$('speedOut').textContent=speed.value+'%';});
+function updateSpeed(){
+ $('speedOut').textContent=speed.value+'%';
+ const step=210*Math.pow((101-Number(speed.value))/100,2);
+ chart.style.setProperty('--bar-time',Math.min(90,step*.85)+'ms');
+}
+speed.addEventListener('input',updateSpeed);
+updateSpeed();
 distribution.addEventListener('change',reset);
 algo.addEventListener('change',()=>{updateInfo();reset();});
 generate.addEventListener('click',reset);
