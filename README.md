@@ -44,3 +44,9 @@ node --test tests/sort.test.mjs
 ## License
 
 MIT
+
+## Reproduce the result
+
+The 14 tests compare all five algorithms with expected sorted results on common, reversed, duplicate and seeded random arrays and exercise the data generator. To demonstrate the UI, choose duplicate-heavy data, run insertion sort, regenerate and run merge sort. Compare writes and comparisons rather than animation wall time.
+
+Local verification (28 December 2026): `node --test tests/sort.test.mjs`; **14 tests passed** using Node 24. The suite checks the local implementation, not a deployed service.
